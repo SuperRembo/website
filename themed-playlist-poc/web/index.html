@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Themed Playlist POC</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Themed Playlist POC</h1>
+        <p>Generate a themed list, match tracks on YouTube, then create a YouTube Music playlist.</p>
+      </header>
+
+      <section class="card">
+        <h2>1. Theme</h2>
+        <form id="generate-form">
+          <label>
+            Theme
+            <input id="theme" required placeholder="late-night synthwave drive" />
+          </label>
+          <label>
+            Mood
+            <input id="mood" placeholder="energetic, nostalgic" />
+          </label>
+          <label>
+            Era
+            <input id="era" placeholder="1980s, 2010s" />
+          </label>
+          <label>
+            Track count
+            <input id="count" type="number" min="3" max="25" value="8" />
+          </label>
+          <button type="submit">Generate tracks</button>
+        </form>
+        <p id="generation-meta" class="meta"></p>
+      </section>
+
+      <section class="card">
+        <h2>2. YouTube matching</h2>
+        <button id="match-btn" disabled>Match on YouTube</button>
+        <div id="tracks"></div>
+        <div id="unmatched"></div>
+      </section>
+
+      <section class="card">
+        <h2>3. Create on YouTube Music</h2>
+        <p id="auth-status">Checking sign-in status…</p>
+        <button id="auth-btn" type="button">Connect Google / YouTube</button>
+        <label>
+          Playlist title
+          <input id="playlist-title" placeholder="Late-night synthwave drive" />
+        </label>
+        <button id="create-btn" disabled>Create private playlist</button>
+        <p id="result" class="meta"></p>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
